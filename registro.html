@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Registrarse · Mil Sabores</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<!-- HEADER -->
+<header class="topbar">
+  <div class="container topbar__inner">
+    <div class="brand">
+      <span class="brand__dot"></span>
+      <a class="brand__name" href="index.html">Mil Sabores</a>
+    </div>
+    <nav class="nav">
+      <a href="index.html" class="nav__link">Inicio</a>
+      <a href="productos.html" class="nav__link">Productos</a>
+      <a href="nosotros.html" class="nav__link">Nosotros</a>
+      <a href="blog.html" class="nav__link">Blog</a>
+      <a href="contacto.html" class="nav__link">Contacto</a>
+    </nav>
+    <div class="actions">
+      <a href="login.html" class="link">Iniciar sesión</a><span class="sep">|</span>
+      <a href="registro.html" class="link">Registrarse</a>
+      <button id="cartBtn" class="cart">🛒 <span id="cartCount">0</span></button>
+    </div>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main class="container pad auth">
+  <!-- Hero -->
+  <section class="auth-hero">
+    <img src="img/logo.png" alt="Logo Pastelería Mil Sabores" class="auth-hero__logo">
+    <h1 class="section-title auth-hero__title">Pastelería Mil Sabores</h1>
+  </section>
+
+  <!-- Card -->
+  <section class="auth-card">
+    <div class="auth-card__header">Registro de usuario</div>
+
+    <form id="registroForm" class="auth-form reg-form" novalidate>
+      <!-- Fila 1 -->
+      <div class="grid-2">
+        <div class="form-row">
+          <label for="run">RUN (sin puntos ni guion)</label>
+          <input id="run" class="input" maxlength="9" required />
+          <small class="help"></small>
+        </div>
+        <div class="form-row">
+          <label for="tipo">Tipo de Usuario</label>
+          <select id="tipo" class="input" required>
+            <option value="">Seleccione</option>
+            <option>Cliente</option>
+            <option>Vendedor</option>
+          </select>
+          <small class="help"></small>
+        </div>
+      </div>
+
+      <!-- Fila 2 -->
+      <div class="grid-2">
+        <div class="form-row">
+          <label for="nombre">Nombres</label>
+          <input id="nombre" class="input" maxlength="50" required />
+          <small class="help"></small>
+        </div>
+        <div class="form-row">
+          <label for="apellidos">Apellidos</label>
+          <input id="apellidos" class="input" maxlength="100" required />
+          <small class="help"></small>
+        </div>
+      </div>
+
+      <!-- Fila 3 -->
+      <div class="grid-2">
+        <div class="form-row">
+          <label for="correo">Correo</label>
+          <input id="correo" type="email" class="input" maxlength="100" required />
+          <small class="help"></small>
+        </div>
+        <div class="form-row">
+          <label for="fnac">Fecha de nacimiento (opcional)</label>
+          <input id="fnac" type="date" class="input" />
+          <small class="help"></small>
+        </div>
+      </div>
+
+      <!-- Fila 4 -->
+      <div class="grid-2">
+        <div class="form-row">
+          <label for="region">Región</label>
+          <select id="region" class="input"></select>
+          <small class="help"></small>
+        </div>
+        <div class="form-row">
+          <label for="comuna">Comuna</label>
+          <select id="comuna" class="input"></select>
+          <small class="help"></small>
+        </div>
+      </div>
+
+      <!-- Fila 5 -->
+      <div class="grid-2">
+        <div class="form-row span-2">
+          <label for="direccion">Dirección</label>
+          <input id="direccion" class="input" maxlength="300" required />
+          <small class="help"></small>
+        </div>
+      </div>
+
+      <!-- Fila 6 (mockup: contraseña / confirmar + teléfono opcional) -->
+      <div class="grid-2">
+        <div class="form-row">
+          <label for="pass">Contraseña</label>
+          <input id="pass" type="password" class="input" minlength="4" maxlength="20" required />
+          <small class="help"></small>
+        </div>
+        <div class="form-row">
+          <label for="pass2">Confirmar contraseña</label>
+          <input id="pass2" type="password" class="input" minlength="4" maxlength="20" required />
+          <small class="help"></small>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-row">
+          <label for="fono">Teléfono (opcional)</label>
+          <input id="fono" class="input" maxlength="20" />
+          <small class="help"></small>
+        </div>
+        <div></div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn--primary" type="submit">Registrarse</button>
+      </div>
+    </form>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container footer__grid">
+    <div>
+      <p class="brand__name brand__name--footer">Mil Sabores</p>
+      <nav class="footer__links">
+        <a href="productos.html" class="link">Tortas Cuadradas</a>
+        <a href="productos.html" class="link">Tortas Circulares</a>
+        <a href="productos.html" class="link">Sin Azúcar</a>
+        <a href="productos.html" class="link">Veganas</a>
+        <a href="productos.html" class="link">Sin Gluten</a>
+      </nav>
+      <div class="pay"><span>💳</span><span>💳</span><span>🏦</span></div>
+    </div>
+
+    <form id="newsletterForm" class="newsletter" novalidate>
+      <label for="email" class="newsletter__label">Únete a nuestro newsletter</label>
+      <div class="newsletter__row">
+        <input type="email" id="email" name="email" placeholder="Ingresa tu email" required />
+        <button class="btn btn--primary" type="submit">Suscribirse</button>
+      </div>
+      <small id="emailHelp" class="help"></small>
+    </form>
+  </div>
+  <p class="copy">© 2025 Pastelería Mil Sabores</p>
+</footer>
+
+<!-- Scripts -->
+<script src="data.js"></script>
+<script src="script.js"></script>
+
+<!-- Validación ligera -->
+<script>
+(function(){
+  const f = document.getElementById('registroForm');
+  const $ = id => document.getElementById(id);
+  const setErr = (el, msg) => el.parentElement.querySelector('.help').textContent = msg || '';
+
+  const emailOk = v => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
+  const runOk   = v => /^[0-9kK]{7,9}$/.test(v); // simplificado (sin formato)
+
+  f.addEventListener('submit', e=>{
+    e.preventDefault();
+    let ok = true;
+
+    if(!runOk($('run').value.trim())) { setErr($('run'),'RUN inválido (sin puntos ni guion)'); ok=false; } else setErr($('run'),'');
+    if(!$('tipo').value) { setErr($('tipo'),'Selecciona un tipo'); ok=false; } else setErr($('tipo'),'');
+    if(!$('nombre').value.trim()) { setErr($('nombre'),'Ingresa tus nombres'); ok=false; } else setErr($('nombre'),'');
+    if(!$('apellidos').value.trim()) { setErr($('apellidos'),'Ingresa tus apellidos'); ok=false; } else setErr($('apellidos'),'');
+    if(!emailOk($('correo').value.trim())) { setErr($('correo'),'Correo no válido'); ok=false; } else setErr($('correo'),'');
+    if(!$('direccion').value.trim()) { setErr($('direccion'),'Ingresa tu dirección'); ok=false; } else setErr($('direccion'),'');
+    if($('pass').value.length < 4) { setErr($('pass'),'Mínimo 4 caracteres'); ok=false; } else setErr($('pass'),'');
+    if($('pass2').value !== $('pass').value) { setErr($('pass2'),'Las contraseñas no coinciden'); ok=false; } else setErr($('pass2'),'');
+
+    if(ok){
+      alert('¡Registro enviado (demo)!');
+      f.reset();
+    }
+  });
+})();
+</script>
+</body>
+</html>

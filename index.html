@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pastelería Mil Sabores</title>
+
+  <!-- Tipografías -->
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Pacifico&display=swap" rel="stylesheet">
+  <!-- CSS -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="container topbar__inner">
+    <div class="brand">
+      <span class="brand__dot" aria-hidden="true"></span>
+      <a class="brand__name" href="index.html">Mil Sabores</a>
+    </div>
+    <nav class="nav">
+      <a href="index.html" class="nav__link">Inicio</a>
+      <a href="productos.html" class="nav__link">Productos</a>
+      <a href="nosotros.html" class="nav__link">Nosotros</a>
+      <a href="blog.html" class="nav__link">Blog</a>
+      <a href="contacto.html" class="nav__link">Contacto</a>
+    </nav>
+    <div class="actions">
+      <a href="login.html" class="link">Iniciar sesión</a>
+      <span class="sep">|</span>
+      <a href="registro.html" class="link">Registrarse </a>
+      <button id="cartBtn" class="cart" aria-label="Carrito">
+        🛒 <span id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <h1 class="title">Pastelería Mil Sabores</h1>
+        <p class="lead">
+          Celebra nuestros 50 años con sabores clásicos y nuevas creaciones.
+          Personaliza tu torta y aprovecha descuentos especiales.
+        </p>
+        <a href="productos.html" class="btn btn--primary">Ver productos</a>
+      </div>
+      <div class="hero__image" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- PRODUCTOS DESTACADOS -->
+  <section id="productos" class="products container">
+    <h2 class="section-title">Productos destacados</h2>
+    <div class="products__grid"><!-- renderProducts() inserta aquí --></div>
+    <p style="margin:16px 0"><a class="btn btn--primary" href="productos.html">Ver todos los productos</a></p>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div>
+      <p class="brand__name brand__name--footer">Mil Sabores</p>
+      <nav class="footer__links">
+        <a href="productos.html" class="link">Tortas Cuadradas</a>
+        <a href="productos.html" class="link">Tortas Circulares</a>
+        <a href="productos.html" class="link">Sin Azúcar</a>
+        <a href="productos.html" class="link">Veganas</a>
+        <a href="productos.html" class="link">Sin Gluten</a>
+      </nav>
+      <div class="pay">
+        <span aria-label="Visa">💳</span>
+        <span aria-label="Mastercard">💳</span>
+        <span aria-label="Transbank">🏦</span>
+      </div>
+    </div>
+
+    <form id="newsletterForm" class="newsletter" novalidate>
+      <label for="email" class="newsletter__label">Únete a nuestro newsletter</label>
+      <div class="newsletter__row">
+        <input type="email" id="email" name="email" placeholder="Ingresa tu email" required />
+        <button class="btn btn--primary" type="submit">Suscribirse</button>
+      </div>
+      <small id="emailHelp" class="help"></small>
+    </form>
+  </div>
+  <p class="copy">© 2025 Pastelería Mil Sabores</p>
+</footer>
+
+<!-- Scripts -->
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Productos · Mil Sabores</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="container topbar__inner">
+    <div class="brand"><span class="brand__dot"></span><a class="brand__name" href="index.html">Mil Sabores</a></div>
+    <nav class="nav">
+      <a href="index.html" class="nav__link">Inicio</a>
+      <a href="productos.html" class="nav__link">Productos</a>
+      <a href="nosotros.html" class="nav__link">Nosotros</a>
+      <a href="blog.html" class="nav__link">Blog</a>
+      <a href="contacto.html" class="nav__link">Contacto</a>
+    </nav>
+    <div class="actions">
+      <a href="login.html" class="link">Iniciar sesión</a><span class="sep">|</span>
+      <a href="registro.html" class="link">Registrarse</a>
+      <button id="cartBtn" class="cart">🛒 <span id="cartCount">0</span></button>
+    </div>
+  </div>
+</header>
+
+<main class="container pad">
+  <h1 class="section-title">Productos</h1>
+
+  <!-- TOOLBAR -->
+  <section class="prod-toolbar">
+    <div class="toolbar-row">
+      <div class="search">
+        <input id="q" class="input" type="search" placeholder="Buscar producto (ej. vainilla, vegana)"/>
+      </div>
+
+      <div class="selects">
+        <select id="cat" class="input">
+          <option value="__all__">Todas las categorías</option>
+          <!-- se llena con JS -->
+        </select>
+
+        <select id="sort" class="input">
+          <option value="rel">Ordenar: Relevancia</option>
+          <option value="price-asc">Precio: menor a mayor</option>
+          <option value="price-desc">Precio: mayor a menor</option>
+          <option value="name-asc">Nombre: A → Z</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- chips rápidas de categoría -->
+    <div id="chips" class="chips">
+      <!-- se llenan con JS -->
+    </div>
+  </section>
+
+  <!-- GRID -->
+  <div id="grid" class="products__grid"><!-- JS pinta aquí --></div>
+</main>
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div>
+      <p class="brand__name brand__name--footer">Mil Sabores</p>
+      <nav class="footer__links">
+        <a class="link" href="productos.html">Tortas Cuadradas</a>
+        <a class="link" href="productos.html">Tortas Circulares</a>
+        <a class="link" href="productos.html">Sin Azúcar</a>
+        <a class="link" href="productos.html">Veganas</a>
+        <a class="link" href="productos.html">Sin Gluten</a>
+      </nav>
+      <div class="pay"><span>💳</span><span>💳</span><span>🏦</span></div>
+    </div>
+
+    <form id="newsletterForm" class="newsletter" novalidate>
+      <label class="newsletter__label" for="email">Únete a nuestro newsletter</label>
+      <div class="newsletter__row">
+        <input id="email" type="email" required placeholder="Ingresa tu email" />
+        <button class="btn btn--primary">Suscribirse</button>
+      </div>
+      <small id="emailHelp" class="help"></small>
+    </form>
+  </div>
+  <p class="copy">© 2025 Pastelería Mil Sabores</p>
+</footer>
+
+<!-- DATA + LÓGICA GLOBAL -->
+<script src="data.js"></script>
+<script src="script.js"></script>
+
+<!-- LÓGICA DE ESTA PÁGINA -->
+<script>
+(function(){
+  // Helpers para leer campos aunque cambie el nombre en data.js
+  const getName = p => p.name || p.nombre || p.title;
+  const getCat  = p => p.category || p.categoria || p.categoryName;
+  const getAttr = p => p.attr || p.atributo || p.attributes || "";
+  const getId   = p => p.id || p.code || getName(p);
+  const getPrice= p => Number(String(p.price || p.precio).toString().replace(/[^0-9.]/g,'')) || 0;
+
+  const grid  = document.getElementById('grid');
+  const q     = document.getElementById('q');
+  const cat   = document.getElementById('cat');
+  const sort  = document.getElementById('sort');
+  const chips = document.getElementById('chips');
+
+  // 1) categorías desde el PDF + lo que venga en data.js
+  const baseCats = [
+    "Tortas Cuadradas","Tortas Circulares","Postres Individuales",
+    "Productos Sin Azúcar","Pastelería Tradicional",
+    "Productos Sin Gluten","Productos Vegana","Tortas Especiales"
+  ];
+  const fromData = Array.from(new Set((window.PRODUCTS || []).map(getCat))).filter(Boolean);
+  const CATS = Array.from(new Set([...baseCats, ...fromData]));
+
+  // Rellena select y chips
+  CATS.forEach(c=>{
+    const op = document.createElement('option');
+    op.value = c; op.textContent = c;
+    cat.appendChild(op);
+
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'chip';
+    chip.textContent = c;
+    chip.addEventListener('click', ()=>{
+      cat.value = c;
+      render();
+      scrollTo({top: grid.offsetTop - 80, behavior:'smooth'});
+    });
+    chips.appendChild(chip);
+  });
+
+  // 2) Render de cards
+  function cardHTML(p){
+    const price = (getPrice(p) || 0).toLocaleString('es-CL',{style:'currency',currency:'CLP',maximumFractionDigits:0});
+    const name  = getName(p);
+    const attr  = getAttr(p);
+    const id    = encodeURIComponent(getId(p));
+    return `
+      <article class="card" data-id="${id}">
+        <a href="producto.html?id=${id}" class="card__img" aria-label="${name}"></a>
+        <a class="card__title" href="producto.html?id=${id}">${name}</a>
+        ${attr ? `<p class="card__attr">${attr}</p>` : `<p class="card__attr">&nbsp;</p>`}
+        <p class="card__price">${price}</p>
+        <button class="btn btn--ghost add-to-cart" data-id="${id}">Añadir</button>
+      </article>
+    `;
+  }
+
+  function render(){
+    let list = (window.PRODUCTS || []).slice();
+
+    // Buscar
+    const term = q.value.trim().toLowerCase();
+    if(term){
+      list = list.filter(p =>
+        [getName(p), getAttr(p), getCat(p)]
+          .filter(Boolean).join(" ").toLowerCase().includes(term)
+      );
+    }
+
+    // Categoría
+    const c = cat.value;
+    if(c && c !== '__all__'){
+      list = list.filter(p => (getCat(p) || "").toLowerCase() === c.toLowerCase());
+    }
+
+    // Orden
+    const s = sort.value;
+    if(s === 'price-asc')   list.sort((a,b)=> getPrice(a)-getPrice(b));
+    if(s === 'price-desc')  list.sort((a,b)=> getPrice(b)-getPrice(a));
+    if(s === 'name-asc')    list.sort((a,b)=> getName(a).localeCompare(getName(b),'es'));
+
+    // Pintar
+    grid.innerHTML = list.map(cardHTML).join('');
+
+    // Delegar click de "Añadir" para que lo capture tu script.js si ya maneja .add-to-cart
+    grid.querySelectorAll('.add-to-cart').forEach(btn=>{
+      btn.addEventListener('click', (e)=>{
+        e.preventDefault();
+        // Si tu script.js expone addToCart(id), la usamos:
+        if(typeof window.addToCart === 'function'){
+          window.addToCart(btn.dataset.id);
+        }else{
+          alert('Añadido al carrito (demo) ' + btn.dataset.id);
+        }
+      });
+    });
+  }
+
+  // Eventos
+  q.addEventListener('input', render);
+  cat.addEventListener('change', render);
+  sort.addEventListener('change', render);
+
+  // Primera carga
+  render();
+})();
+</script>
+</body>
+</html>

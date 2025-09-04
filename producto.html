@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Producto · Mil Sabores</title>
+
+  <!-- Fuentes y CSS -->
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<!-- HEADER -->
+<header class="topbar">
+  <div class="container topbar__inner">
+    <div class="brand"><span class="brand__dot"></span><a class="brand__name" href="index.html">Mil Sabores</a></div>
+    <nav class="nav">
+      <a href="index.html" class="nav__link">Inicio</a>
+      <a href="productos.html" class="nav__link">Productos</a>
+      <a href="nosotros.html" class="nav__link">Nosotros</a>
+      <a href="blog.html" class="nav__link">Blog</a>
+      <a href="contacto.html" class="nav__link">Contacto</a>
+    </nav>
+    <div class="actions">
+      <a href="login.html" class="link">Iniciar sesión</a><span class="sep">|</span>
+      <a href="registro.html" class="link">Registrarse</a>
+      <button id="cartBtn" class="cart">🛒 <span id="cartCount">0</span></button>
+    </div>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main class="container pad">
+
+  <!-- BREADCRUMB -->
+  <nav class="breadcrumb" aria-label="Ruta de navegación">
+    <a href="index.html">Inicio</a>
+    <span class="crumb-sep">›</span>
+    <a href="productos.html">Productos</a>
+    <span class="crumb-sep">›</span>
+    <span id="crumbCat" class="hide"></span><span id="crumbCatSep" class="crumb-sep hide">›</span>
+    <span id="crumbName" aria-current="page">Producto</span>
+  </nav>
+
+  <!-- LAYOUT DETALLE -->
+  <section class="pdp">
+    <!-- Galería -->
+    <div class="pdp__gallery">
+      <div class="pdp__hero" id="heroImg" aria-label="Imagen producto"></div>
+      <div class="pdp__thumbs">
+        <button class="pdp__thumb" data-idx="0" aria-label="Imagen 1"></button>
+        <button class="pdp__thumb" data-idx="1" aria-label="Imagen 2"></button>
+        <button class="pdp__thumb" data-idx="2" aria-label="Imagen 3"></button>
+      </div>
+    </div>
+
+    <!-- Info -->
+    <div class="pdp__info">
+      <h1 id="pName" class="pdp__title">Nombre producto</h1>
+      <div class="pdp__meta">
+        <a id="pCat" href="productos.html" class="link">Categoría</a>
+        <span id="pAttr" class="muted">• atributo</span>
+      </div>
+      <p id="pPrice" class="pdp__price">$0</p>
+
+      <p id="pLong" class="pdp__desc">Descripción larga del producto…</p>
+
+      <div class="pdp__buyrow">
+        <label for="qty" class="muted">Cantidad</label>
+        <input id="qty" type="number" min="1" value="1" class="input pdp__qty" />
+        <button id="addBtn" class="btn btn--primary pdp__add">Añadir al carrito</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Relacionados -->
+  <section class="pdp__related">
+    <h2 class="section-title">También te puede gustar</h2>
+    <div id="related" class="products__grid"></div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container footer__grid">
+    <div>
+      <p class="brand__name brand__name--footer">Mil Sabores</p>
+      <nav class="footer__links">
+        <a class="link" href="productos.html">Tortas Cuadradas</a>
+        <a class="link" href="productos.html">Tortas Circulares</a>
+        <a class="link" href="productos.html">Sin Azúcar</a>
+        <a class="link" href="productos.html">Veganas</a>
+        <a class="link" href="productos.html">Sin Gluten</a>
+      </nav>
+      <div class="pay"><span>💳</span><span>💳</span><span>🏦</span></div>
+    </div>
+
+    <form id="newsletterForm" class="newsletter" novalidate>
+      <label for="email" class="newsletter__label">Únete a nuestro newsletter</label>
+      <div class="newsletter__row">
+        <input id="email" type="email" required placeholder="Ingresa tu email" />
+        <button class="btn btn--primary">Suscribirse</button>
+      </div>
+      <small id="emailHelp" class="help"></small>
+    </form>
+  </div>
+  <p class="copy">© 2025 Pastelería Mil Sabores</p>
+</footer>
+
+<!-- DATA + LÓGICA GLOBAL -->
+<script src="data.js"></script>
+<script src="script.js"></script>
+
+<!-- LÓGICA DEL DETALLE -->
+<script>
+(function(){
+  // === Helpers para leer la data ===
+  const getName = p => p.name || p.nombre || p.title;
+  const getCat  = p => p.category || p.categoria || p.categoryName;
+  const getAttr = p => p.attr || p.atributo || p.attributes || "";
+  const getId   = p => p.id || p.code || getName(p);
+  const rawPrice= p => String(p.price || p.precio).toString();
+  const getPrice= p => Number(rawPrice(p).replace(/[^0-9.]/g,''))||0;
+
+  // === Descripciones largas (fallback local si no existen en data.js) ===
+  const DESCS = window.DESCRIPTIONS || {
+    "Torta Cuadrada de Chocolate":"Deliciosa torta de chocolate con capas de ganache y un toque de avellanas. Personalizable con mensajes especiales.",
+    "Torta Cuadrada de Frutas":"Mezcla de frutas frescas y crema chantilly sobre un suave bizcocho de vainilla. Ideal para celebraciones.",
+    "Torta Circular de Vainilla":"Bizcocho de vainilla clásico relleno con crema pastelera y glaseado dulce, perfecto para cualquier ocasión.",
+    "Torta Circular de Manjar":"Torta tradicional con manjar y nueces, un deleite para los amantes de los sabores clásicos.",
+    "Mousse de Chocolate":"Postre individual cremoso y suave, hecho con chocolate de alta calidad.",
+    "Tiramisú Clásico":"Postre italiano individual con capas de café, mascarpone y cacao. Perfecto para finalizar cualquier comida.",
+    "Torta Sin Azúcar de Naranja":"Ligera y deliciosa, endulzada naturalmente. Ideal para opciones más saludables.",
+    "Cheesecake Sin Azúcar":"Suave y cremoso, opción perfecta para disfrutar sin culpa.",
+    "Empanada de Manzana":"Rellena de manzanas especiadas; perfecta para un dulce desayuno o merienda.",
+    "Tarta de Santiago":"Tradicional tarta española con almendras. Delicia para amantes de los postres clásicos.",
+    "Brownie Sin Gluten":"Rico y denso; ideal para quienes evitan el gluten sin sacrificar el sabor.",
+    "Pan Sin Gluten":"Suave y esponjoso, perfecto para sándwiches o acompañar cualquier comida.",
+    "Torta Vegana de Chocolate":"Torta húmeda y deliciosa, sin productos de origen animal.",
+    "Galletas Veganas de Avena":"Crujientes y sabrosas; excelente opción de snack.",
+    "Torta Especial de Cumpleaños":"Personalizable con decoraciones y mensajes únicos.",
+    "Torta Especial de Boda":"Elegante y deliciosa; pensada para ser el centro de tu boda."
+  };
+
+  // === Toma el id del querystring ===
+  const params = new URLSearchParams(location.search);
+  const id = params.get('id');
+
+  const products = (window.PRODUCTS || []);
+  const prod = products.find(p => encodeURIComponent(getId(p)) === id) || products[0];
+
+  if(!prod){
+    document.querySelector('.pdp').innerHTML = '<p>No se encontró el producto.</p>';
+    return;
+  }
+
+  // ===== Pinta la información =====
+  const name = getName(prod);
+  const cat  = getCat(prod);
+  const attr = getAttr(prod);
+  const price= (getPrice(prod)||0).toLocaleString('es-CL',{style:'currency',currency:'CLP',maximumFractionDigits:0});
+
+  document.title = name + ' · Mil Sabores';
+  document.getElementById('pName').textContent = name;
+  document.getElementById('pCat').textContent  = cat || 'Productos';
+  document.getElementById('pCat').href        = 'productos.html' + (cat ? ('#'+encodeURIComponent(cat)) : '');
+  document.getElementById('pAttr').textContent = attr ? ('• ' + attr) : '';
+  document.getElementById('pPrice').textContent= price;
+  document.getElementById('pLong').textContent = DESCS[name] || DESCS[getId(prod)] || 'Deliciosa preparación de la casa, ideal para tus celebraciones.';
+
+  // ===== Breadcrumb dinámico =====
+  const crumbCat   = document.getElementById('crumbCat');
+  const crumbCatSep= document.getElementById('crumbCatSep');
+  const crumbName  = document.getElementById('crumbName');
+  crumbName.textContent = name;
+  if (cat) {
+    crumbCat.classList.remove('hide');
+    crumbCatSep.classList.remove('hide');
+    crumbCat.innerHTML = `<a href="productos.html#${encodeURIComponent(cat)}">${cat}</a>`;
+  }
+
+  // ===== Galería (placeholders estilo mockup) =====
+  const hero = document.getElementById('heroImg');
+  const thumbs = Array.from(document.querySelectorAll('.pdp__thumb'));
+  function bg(idx){
+    return `
+      linear-gradient(45deg, transparent 48%, #777 49%, #777 51%, transparent 52%),
+      linear-gradient(-45deg, transparent 48%, #777 49%, #777 51%, transparent 52%),
+      #d9d3c8
+    `;
+  }
+  function setHero(i){ hero.style.background = bg(i); hero.style.backgroundSize='cover'; }
+  setHero(0);
+  thumbs.forEach((t,i)=>{
+    t.style.background = bg(i);
+    t.style.backgroundSize='cover';
+    t.addEventListener('click', ()=> setHero(i));
+  });
+
+  // ===== Añadir al carrito =====
+  const addBtn = document.getElementById('addBtn');
+  const qtyEl  = document.getElementById('qty');
+  addBtn.addEventListener('click', ()=>{
+    const qty = Math.max(1, Number(qtyEl.value||1));
+    if(typeof window.addToCart === 'function'){
+      for(let i=0;i<qty;i++) window.addToCart(getId(prod));
+    }
+    alert('Añadido al carrito: ' + name + ' × ' + qty);
+  });
+
+  // ===== Relacionados (misma categoría) =====
+  const related = products
+    .filter(p => getCat(p) === cat && getId(p) !== getId(prod))
+    .slice(0, 4);
+
+  const relBox = document.getElementById('related');
+  relBox.innerHTML = related.map(p=>{
+    const rid = encodeURIComponent(getId(p));
+    const rname = getName(p);
+    const rprice= (getPrice(p)||0).toLocaleString('es-CL',{style:'currency',currency:'CLP',maximumFractionDigits:0});
+    const rattr = getAttr(p) || '&nbsp;';
+    return `
+      <article class="card">
+        <a href="producto.html?id=${rid}" class="card__img" aria-label="${rname}"></a>
+        <a class="card__title" href="producto.html?id=${rid}">${rname}</a>
+        <p class="card__attr">${rattr}</p>
+        <p class="card__price">${rprice}</p>
+        <a class="btn btn--ghost" href="producto.html?id=${rid}">Ver detalle</a>
+      </article>
+    `;
+  }).join('');
+})();
+</script>
+</body>
+</html>

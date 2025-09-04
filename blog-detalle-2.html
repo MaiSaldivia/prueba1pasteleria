@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Caso curioso #2 · Mil Sabores</title>
+
+  <!-- Fuentes y CSS -->
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<!-- HEADER -->
+<header class="topbar">
+  <div class="container topbar__inner">
+    <div class="brand">
+      <span class="brand__dot"></span>
+      <a class="brand__name" href="index.html">Mil Sabores</a>
+    </div>
+    <nav class="nav">
+      <a href="index.html" class="nav__link">Inicio</a>
+      <a href="productos.html" class="nav__link">Productos</a>
+      <a href="nosotros.html" class="nav__link">Nosotros</a>
+      <a href="blog.html" class="nav__link">Blog</a>
+      <a href="contacto.html" class="nav__link">Contacto</a>
+    </nav>
+    <div class="actions">
+      <a href="login.html" class="link">Iniciar sesión</a>
+      <span class="sep">|</span>
+      <a href="registro.html" class="link">Registrarse</a>
+      <button id="cartBtn" class="cart">🛒 <span id="cartCount">0</span></button>
+    </div>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main class="container pad">
+  <a href="blog.html">⟵ Volver al blog</a>
+  <h1 class="section-title">CASO CURIOSO #2: Galletas 100% veganas</h1>
+
+  <div class="blog-block__img" style="margin:12px 0" aria-hidden="true"></div>
+
+  <p>
+    En Mil Sabores siempre hemos buscado innovar para atender a todos nuestros clientes. 
+    Una de nuestras mayores apuestas fue desarrollar una receta de <strong>galletas 100% veganas</strong>, 
+    sin ingredientes de origen animal, que mantuvieran la textura crujiente y el sabor dulce 
+    de las clásicas galletas caseras.
+  </p>
+
+  <p>
+    El proceso no fue sencillo: probamos diferentes combinaciones de harinas, aceites vegetales y 
+    endulzantes naturales hasta encontrar la mezcla perfecta. Tras varias pruebas en nuestro taller, 
+    logramos un producto que no solo cumplió con nuestras expectativas, sino que encantó a quienes 
+    lo probaron en la primera degustación abierta al público.
+  </p>
+
+  <p>
+    Estas galletas no solo son una alternativa deliciosa para clientes veganos, sino también para 
+    quienes buscan opciones más saludables y sostenibles. Usamos ingredientes de productores locales, 
+    lo que refuerza nuestro compromiso con la comunidad y el medio ambiente.
+  </p>
+
+  <p>
+    Hoy forman parte de nuestro catálogo fijo y se han convertido en uno de los productos más 
+    pedidos en nuestra tienda online. ¡Una muestra de que con creatividad y dedicación se pueden 
+    lograr sabores sorprendentes sin renunciar a la calidad!
+  </p>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container footer__grid">
+    <div>
+      <p class="brand__name brand__name--footer">Mil Sabores</p>
+      <nav class="footer__links">
+        <a href="productos.html" class="link">Tortas Cuadradas</a>
+        <a href="productos.html" class="link">Tortas Circulares</a>
+        <a href="productos.html" class="link">Sin Azúcar</a>
+        <a href="productos.html" class="link">Veganas</a>
+        <a href="productos.html" class="link">Sin Gluten</a>
+      </nav>
+      <div class="pay"><span>💳</span><span>💳</span><span>🏦</span></div>
+    </div>
+
+    <form id="newsletterForm" class="newsletter" novalidate>
+      <label for="email" class="newsletter__label">Únete a nuestro newsletter</label>
+      <div class="newsletter__row">
+        <input type="email" id="email" name="email" placeholder="Ingresa tu email" required />
+        <button class="btn btn--primary" type="submit">Suscribirse</button>
+      </div>
+      <small id="emailHelp" class="help"></small>
+    </form>
+  </div>
+  <p class="copy">© 2025 Pastelería Mil Sabores</p>
+</footer>
+
+<!-- Scripts -->
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

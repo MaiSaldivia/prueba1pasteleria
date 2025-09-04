@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Caso curioso #1 · Mil Sabores</title>
+
+  <!-- Fuentes y CSS -->
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<!-- HEADER -->
+<header class="topbar">
+  <div class="container topbar__inner">
+    <div class="brand">
+      <span class="brand__dot"></span>
+      <a class="brand__name" href="index.html">Mil Sabores</a>
+    </div>
+    <nav class="nav">
+      <a href="index.html" class="nav__link">Inicio</a>
+      <a href="productos.html" class="nav__link">Productos</a>
+      <a href="nosotros.html" class="nav__link">Nosotros</a>
+      <a href="blog.html" class="nav__link">Blog</a>
+      <a href="contacto.html" class="nav__link">Contacto</a>
+    </nav>
+    <div class="actions">
+      <a href="login.html" class="link">Iniciar sesión</a>
+      <span class="sep">|</span>
+      <a href="registro.html" class="link">Registrarse</a>
+      <button id="cartBtn" class="cart">🛒 <span id="cartCount">0</span></button>
+    </div>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main class="container pad">
+  <a href="blog.html">⟵ Volver al blog</a>
+  <h1 class="section-title">CASO CURIOSO #1: La torta gigante del récord</h1>
+
+  <div class="blog-block__img" style="margin:12px 0" aria-hidden="true"></div>
+
+  <p>
+    En 1995, Mil Sabores sorprendió al país con una de las <strong>tortas más grandes 
+    jamás preparadas</strong>. Fue un desafío histórico que puso a prueba nuestra logística, 
+    creatividad y, sobre todo, la pasión por endulzar grandes momentos.
+  </p>
+
+  <p>
+    El proyecto nació como parte de las celebraciones de aniversario de la ciudad. La meta era 
+    reunir a miles de personas en torno a un único postre, uniendo tradición y comunidad. Para lograrlo, 
+    se necesitaron más de 200 kilos de harina, 150 litros de leche y cientos de horas de trabajo en equipo.
+  </p>
+
+  <p>
+    El día del evento, la plaza principal se llenó de aromas dulces mientras hornos industriales funcionaban 
+    sin descanso. La coordinación con voluntarios, estudiantes de gastronomía y maestros pasteleros fue clave 
+    para que todo resultara a la perfección.
+  </p>
+
+  <p>
+    Al final, la torta no solo batió un récord local, sino que también quedó en la memoria colectiva de quienes 
+    participaron. Este hito marcó un antes y un después en nuestra historia, consolidando a Mil Sabores como un 
+    referente en innovación pastelera.
+  </p>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container footer__grid">
+    <div>
+      <p class="brand__name brand__name--footer">Mil Sabores</p>
+      <nav class="footer__links">
+        <a href="productos.html" class="link">Tortas Cuadradas</a>
+        <a href="productos.html" class="link">Tortas Circulares</a>
+        <a href="productos.html" class="link">Sin Azúcar</a>
+        <a href="productos.html" class="link">Veganas</a>
+        <a href="productos.html" class="link">Sin Gluten</a>
+      </nav>
+      <div class="pay"><span>💳</span><span>💳</span><span>🏦</span></div>
+    </div>
+
+    <form id="newsletterForm" class="newsletter" novalidate>
+      <label for="email" class="newsletter__label">Únete a nuestro newsletter</label>
+      <div class="newsletter__row">
+        <input type="email" id="email" name="email" placeholder="Ingresa tu email" required />
+        <button class="btn btn--primary" type="submit">Suscribirse</button>
+      </div>
+      <small id="emailHelp" class="help"></small>
+    </form>
+  </div>
+  <p class="copy">© 2025 Pastelería Mil Sabores</p>
+</footer>
+
+<!-- Scripts -->
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
